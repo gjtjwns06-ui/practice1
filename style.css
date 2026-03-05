@@ -1,104 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-
-:root {
-    --primary-color: #6a11cb;
-    --secondary-color: #2575fc;
-    --background-color: #f0f2f5;
-    --text-color: #333;
-    --card-bg-color: #ffffff;
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --heading-color: #6a11cb;
-    --btn-text-color: #ffffff;
-    --ball-gradient-start: #fa709a;
-    --ball-gradient-end: #fee140;
-    --body-gradient: linear-gradient(to right top, #d16ba5, #c777b9, #ba83ca, #aa8fd8, #9a9ae1, #8aa7ec, #79b3f4, #69bff8, #52cffe, #41dfff, #46eefa, #5ffbf1);
-    --toggle-bg: #111827;
-    --toggle-text: #f9fafb;
-}
-
-body[data-theme="dark"] {
-    --primary-color: #8b5cf6;
-    --secondary-color: #06b6d4;
-    --background-color: #0f172a;
-    --text-color: #e2e8f0;
-    --card-bg-color: #1e293b;
-    --shadow-color: rgba(0, 0, 0, 0.4);
-    --heading-color: #c4b5fd;
-    --btn-text-color: #e2e8f0;
-    --ball-gradient-start: #f97316;
-    --ball-gradient-end: #eab308;
-    --body-gradient: linear-gradient(to right top, #0b1020, #121a2e, #17243f, #1b2e51, #1d3964, #21456f, #25507b, #2a5c87, #376b8f, #4a798f, #5f8790, #759391);
-    --toggle-bg: #f3f4f6;
-    --toggle-text: #111827;
-}
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    margin: 0;
-    padding: 20px;
+    font-family: sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-image: var(--body-gradient);
-    transition: background-image 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    background-color: #f0f0f0;
 }
 
-.container {
+main {
     text-align: center;
-    background-color: var(--card-bg-color);
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px var(--shadow-color);
-    max-width: 500px;
-    width: 100%;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 h1 {
-    color: var(--heading-color);
-    margin-bottom: 30px;
+    color: #333;
 }
 
-#generate-btn {
-    background-image: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-    color: var(--btn-text-color);
-    border: none;
-    padding: 15px 30px;
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    margin-right: 10px;
+}
+
+input[type="number"] {
+    width: 50px;
+    padding: 5px;
     font-size: 16px;
-    font-weight: 600;
-    border-radius: 50px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    margin-top: 30px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-#generate-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-}
-
-lotto-numbers {
-    display: block;
-    margin-bottom: 30px;
-}
-
-#theme-toggle-btn {
+    background-color: #4CAF50;
+    color: white;
     border: none;
-    border-radius: 999px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--toggle-text);
-    background-color: var(--toggle-bg);
-    margin-bottom: 18px;
-    transition: opacity 0.2s ease;
+    border-radius: 5px;
+    margin-top: 20px;
 }
 
-#theme-toggle-btn:hover {
-    opacity: 0.88;
+button:hover {
+    background-color: #45a049;
 }

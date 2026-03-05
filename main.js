@@ -1,89 +1,77 @@
+
 class LottoNumbers extends HTMLElement {
-    constructor() {
-        super();
-        this.attachShadow({ mode: 'open' });
-        this.numbers = new Set();
-        this.generateNumbers();
-    }
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this.numbers = [];
+    this.count = 6;
+    this.render();
+  }
 
-    connectedCallback() {
-        this.render();
-    }
+  static get observedAttributes() {
+    return ['count'];
+  }
 
-    generateNumbers() {
-        this.numbers.clear();
-        while (this.numbers.size < 6) {
-            const randomNumber = Math.floor(Math.random() * 45) + 1;
-            this.numbers.add(randomNumber);
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'count') {
+      this.count = parseInt(newValue, 10);
+      this.generateNumbers();
+    }
+  }
+
+  render() {
+    this.shadowRoot.innerHTML = `
+      <style>
+        .lotto-numbers {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-bottom: 20px;
         }
-        if (this.shadowRoot.innerHTML) {
-            this.render();
+        .lotto-number {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: #eee;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 24px;
+          font-weight: bold;
         }
-    }
+      </style>
+      <div class="lotto-numbers">
+        ${this.numbers.map(number => `<div class="lotto-number">${number}</div>`).join('')}
+      </div>
+    `;
+  }
 
-    render() {
-        const sortedNumbers = Array.from(this.numbers).sort((a, b) => a - b);
-
-        this.shadowRoot.innerHTML = `
-            <style>
-                .number-container {
-                    display: flex;
-                    justify-content: center;
-                    gap: 10px;
-                    flex-wrap: wrap;
-                }
-                .number {
-                    width: 50px;
-                    height: 50px;
-                    border-radius: 50%;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    font-size: 20px;
-                    font-weight: 600;
-                    color: white;
-                    background-image: linear-gradient(
-                        to right,
-                        var(--ball-gradient-start, #fa709a) 0%,
-                        var(--ball-gradient-end, #fee140) 100%
-                    );
-                    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-                }
-            </style>
-            <div class="number-container">
-                ${sortedNumbers.map(num => `<div class="number">${num}</div>`).join('')}
-            </div>
-        `;
+  generateNumbers() {
+    this.numbers = [];
+    while (this.numbers.length < this.count) {
+      const randomNumber = Math.floor(Math.random() * 49) + 1;
+      if (!this.numbers.includes(randomNumber)) {
+        this.numbers.push(randomNumber);
+      }
     }
+    this.render();
+  }
 }
 
 customElements.define('lotto-numbers', LottoNumbers);
 
-document.getElementById('generate-btn').addEventListener('click', () => {
+document.addEventListener('DOMContentLoaded', () => {
     const lottoNumbersElement = document.querySelector('lotto-numbers');
-    lottoNumbersElement.generateNumbers();
-});
+    const generateBtn = document.getElementById('generate-btn');
+    const numberCountInput = document.getElementById('number-count');
 
-const STORAGE_KEY = 'theme-mode';
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    lottoNumbersElement.setAttribute('count', numberCountInput.value);
 
-function applyTheme(theme) {
-    document.body.setAttribute('data-theme', theme);
-    themeToggleBtn.textContent = theme === 'dark' ? 'White Mode' : 'Dark Mode';
-}
+    generateBtn.addEventListener('click', () => {
+        lottoNumbersElement.generateNumbers();
+    });
 
-function getInitialTheme() {
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-        return savedTheme;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-applyTheme(getInitialTheme());
-
-themeToggleBtn.addEventListener('click', () => {
-    const nextTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme);
-    localStorage.setItem(STORAGE_KEY, nextTheme);
+    numberCountInput.addEventListener('input', () => {
+        lottoNumbersElement.setAttribute('count', numberCountInput.value);
+    });
 });
